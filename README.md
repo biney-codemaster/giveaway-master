@@ -13,40 +13,11 @@
 
 # Giveaway Master
 
-Bot Discord pour organiser des concours sur ton serveur. Tout est en français, les commandes passent par les slash commands, et l'affichage utilise les Components V2 de discord.js (les panneaux avec boutons, sans embeds classiques).
+Un bot concours pour Discord, en français. J'ai fait ça avec discord.js et les Components V2, donc les messages passent par des panneaux + boutons plutôt que des embeds à l'ancienne.
 
-## Ce que le bot sait faire
+Tu poses un tirage, les gens cliquent pour participer, ça se finit tout seul à l'heure prévue. Rien de fou mais ça couvre ce qu'il faut sur un serveur moyen.
 
-Tu peux lancer un concours en quelques secondes avec une durée au choix (`30m`, `2h`, `1j`, `1 semaine`, etc.). Les membres participent via des boutons directement sur le panneau : Participer, Me retirer, ou voir leurs entrées.
-
-Côté gestion, tu as le reroll, la pause, la reprise, la modification d'un concours en cours, et la fin automatique quand le temps est écoulé. Tu peux aussi filtrer qui a le droit de participer (rôle requis, rôle interdit, âge du compte, ancienneté sur le serveur) et donner des entrées bonus à certains rôles.
-
-Les gagnants peuvent être ping dans le salon ou recevoir un MP. Un salon de logs permet de suivre ce qui se passe. Les admins et les rôles gestionnaires ont accès aux commandes de modération.
-
-## Les commandes
-
-**Concours**
-- `/concours creer` : lance un nouveau tirage
-- `/concours terminer` : clôture avant la fin
-- `/concours reroll` : retire de nouveaux gagnants
-- `/concours annuler` : supprime un concours
-- `/concours liste` : voir les concours du serveur
-- `/concours modifier` : changer le lot, la durée ou le nombre de gagnants
-- `/concours pause` et `/concours reprendre` : mettre en pause ou relancer
-- `/concours participants` : liste des inscrits
-
-**Configuration**
-- `/config voir` : réglages actuels du serveur
-- `/config logs` : choisir le salon des logs
-- `/config role` : ajouter ou retirer un rôle gestionnaire
-- `/config couleur` : couleur des panneaux (format hex)
-- `/config ping` : activer ou désactiver le ping des gagnants
-- `/config mp` : MP aux gagnants par défaut
-
-**Divers**
-- `/aide` : rappel des commandes principales
-
-## Installation
+## install rapide
 
 ```bash
 git clone https://github.com/biney-codemaster/giveaway-master.git
@@ -55,38 +26,35 @@ npm install
 cp .env.example .env
 ```
 
-Ouvre le fichier `.env` et remplis `DISCORD_TOKEN` et `CLIENT_ID`. Ensuite :
+Dans `.env` tu mets ton `DISCORD_TOKEN` et ton `CLIENT_ID`, puis :
 
 ```bash
 npm run deploy
 npm start
 ```
 
-Pour tester plus vite en dev, tu peux ajouter un `GUILD_ID` dans le `.env` : les commandes seront enregistrées sur un seul serveur au lieu d'être globales.
+Si tu veux pas attendre 1h que les slash commands se propagent, mets un `GUILD_ID` pour les enregistrer sur un seul serveur.
 
-### Intents
+Côté portail dev, faut activer **SERVER MEMBERS INTENT** (pour l'ancienneté des membres). Le bot a besoin de voir les salons, envoyer des messages et utiliser les slash commands, logique.
 
-Sur le [portail développeur Discord](https://discord.com/developers/applications), active **SERVER MEMBERS INTENT**. Le bot en a besoin pour vérifier depuis combien de temps un membre est sur le serveur.
+## commandes
 
-### Permissions
+La plupart tourne autour de `/concours` :
 
-Le bot doit pouvoir voir les salons, envoyer des messages, lire l'historique et utiliser les applications commands.
+`/concours creer` pour lancer, `/concours terminer` pour couper avant la fin, `/concours reroll` si t'as besoin de retirer, `/concours annuler` pour virer un concours, `/concours liste` pour voir ce qui tourne, `/concours modifier` si t'as oublié un truc, `/concours pause` / `/concours reprendre` quand y'a un souci, et `/concours participants` pour checker qui est inscrit.
 
-## Structure du projet
+Pour la config serveur c'est `/config` : `voir`, `logs`, `role` (gestionnaires), `couleur`, `ping`, `mp`. `/aide` si t'as un trou de mémoire.
 
-```
-giveaway-master/
-├── assets/           bannière et visuels
-├── src/
-│   ├── commands/     slash commands
-│   ├── database/     stockage JSON local
-│   ├── events/
-│   ├── handlers/
-│   └── utils/        panneaux V2 et logique des concours
-├── data/             données du bot (ignoré par git)
-└── package.json
-```
+## quelques détails
 
-## Licence
+Durée au format libre : `30m`, `2h`, `1j`, `1 semaine`... Les gens s'inscrivent avec les boutons sur le panneau (participer, se retirer, voir ses entrées).
 
-MIT. Tu peux utiliser, modifier et partager le code librement.
+Tu peux bloquer ou obliger certains rôles, filtrer par âge de compte ou temps passé sur le serveur, donner des entrées en plus à certains rôles. Multi-gagnants, ping à la fin, MP optionnel, salon de logs si tu veux garder une trace.
+
+Les admins + Manage Server + les rôles que tu passes en gestionnaire via `/config role` peuvent tout gérer.
+
+## fichiers
+
+Le code est dans `src/`, les données du bot finissent dans `data/` (pas versionné). `assets/` c'est juste la bannière.
+
+MIT, fais-en ce que tu veux.
