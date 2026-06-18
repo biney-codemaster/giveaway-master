@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Giveaway Master">
+</p>
+
 # Giveaway Master
 
 Bot Discord pour organiser des concours sur ton serveur. Tout est en français, les commandes passent par les slash commands, et l'affichage utilise les Components V2 de discord.js (les panneaux avec boutons, sans embeds classiques).
+
+**Support :** [Rejoindre le serveur Discord](https://discord.gg/vymF8TAaYz)
 
 ## Ce que le bot sait faire
 
@@ -63,6 +69,7 @@ Le bot doit pouvoir voir les salons, envoyer des messages, lire l'historique et 
 
 ```
 giveaway-master/
+├── assets/           bannière et visuels
 ├── src/
 │   ├── commands/     slash commands
 │   ├── database/     stockage JSON local
