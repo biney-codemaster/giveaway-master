@@ -1,0 +1,21 @@
+{
+  "name": "giveaway-master",
+  "version": "1.0.0",
+  "description": "Bot Discord de concours avec Components V2, permissions et slash commands",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js"
+  },
+  "keywords": ["discord", "giveaway", "concours", "discord.js", "components-v2"],
+  "author": "Nizeodev",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7"
+  }
+}
