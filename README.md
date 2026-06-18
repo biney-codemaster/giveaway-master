@@ -2,11 +2,18 @@
   <img src="assets/banner.png" alt="Giveaway Master">
 </p>
 
+<p align="center">
+  <a href="https://discord.gg/vymF8TAaYz">
+    <img src="https://img.shields.io/badge/Discord-Support-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Serveur support Discord">
+  </a>
+  <a href="https://discord.gg/vymF8TAaYz">
+    <img src="https://img.shields.io/badge/Rejoindre-le_serveur-7289DA?style=flat-square&logo=discord&logoColor=white" alt="Rejoindre le serveur">
+  </a>
+</p>
+
 # Giveaway Master
 
 Bot Discord pour organiser des concours sur ton serveur. Tout est en français, les commandes passent par les slash commands, et l'affichage utilise les Components V2 de discord.js (les panneaux avec boutons, sans embeds classiques).
-
-**Support :** [Rejoindre le serveur Discord](https://discord.gg/vymF8TAaYz)
 
 ## Ce que le bot sait faire
 
