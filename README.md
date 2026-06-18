@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Giveaway Master">
+  <img src="assets/banner.png" alt="Giveaway Master" width="680">
 </p>
 
 <p align="center">
