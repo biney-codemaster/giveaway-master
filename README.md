@@ -42,7 +42,7 @@ Les gagnants peuvent être ping dans le salon ou recevoir un MP. Un salon de log
 ## Installation
 
 ```bash
-git clone https://github.com/Nizeodev/giveaway-master.git
+git clone https://github.com/biney-codemaster/giveaway-master.git
 cd giveaway-master
 npm install
 cp .env.example .env
